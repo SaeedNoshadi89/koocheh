@@ -62,14 +62,16 @@ function Form() {
   })
   const [photos, setPhotos] = useState<string[]>([])
   const [errors, setErrors] = useState<DraftErrors>({})
+  // Counts failed tries to continue; focus moves only then, never while someone is correcting a field.
+  const [attempts, setAttempts] = useState(0)
   const [busy, setBusy] = useState(false)
   const form = useRef<HTMLFormElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const { step } = draft
 
   useEffect(() => {
-    if (Object.keys(errors).length) form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"] input')?.focus()
-  }, [errors])
+    if (attempts) form.current?.querySelector<HTMLElement>('[aria-invalid="true"], [data-invalid="true"] input')?.focus()
+  }, [attempts])
 
   const update = (p: Partial<Draft>) => {
     const next = { ...draft, ...p }
@@ -92,7 +94,11 @@ function Form() {
 
   const next = () => {
     const found = validateStep(draft, step)
-    if (Object.keys(found).length) return setErrors(found)
+    if (Object.keys(found).length) {
+      setErrors(found)
+      setAttempts((n) => n + 1)
+      return
+    }
     if (step < 3) return goTo(step + 1)
     const id = `my-${Date.now().toString(36)}`
     if (!publish(toListing(draft, photos, id))) return storageFailed()
@@ -103,13 +109,15 @@ function Form() {
   const addPhotos = async (files: FileList | null) => {
     if (!files?.length) return
     const room = LIMITS.photos - photos.length
-    const images = [...files].filter((f) => f.type.startsWith('image/') && f.size <= LIMITS.photoBytes)
+    // FileList is live and empties when the input is reset, so copy it first.
+    const chosen = [...files]
+    const images = chosen.filter((f) => f.type.startsWith('image/') && f.size <= LIMITS.photoBytes)
     setBusy(true)
     const results = await Promise.allSettled(images.slice(0, room).map(toStoredPhoto))
     setBusy(false)
     const good = results.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
     setPhotos((p) => [...new Set([...p, ...good])])
-    if (files.length > good.length) toast('بعضی فایل‌ها اضافه نشدند: فقط عکس، هر کدام تا ۱۰ مگابایت و در مجموع ۵ عدد.', true)
+    if (chosen.length > good.length) toast('بعضی فایل‌ها اضافه نشدند: فقط عکس، هر کدام تا ۱۰ مگابایت و در مجموع ۵ عدد.', true)
   }
 
   const fields = categories.find((c) => c.id === draft.category)?.fields ?? []
@@ -120,7 +128,7 @@ function Form() {
       <ol aria-label="مراحل" className="mt-4 mb-8 grid grid-cols-4 gap-2 text-sm">
         {steps.map((s, i) => (
           <li key={s} aria-current={i === step ? 'step' : undefined} className={`border-t-4 pt-2 ${i <= step ? 'border-plaque font-semibold text-plaque' : 'border-line text-slate'}`}>
-            {i < step ? <button type="button" onClick={() => goTo(i)} className="min-h-8 underline-offset-4 hover:underline">{formatNumber(i + 1)}. {s}</button> : <span className="inline-block min-h-8">{formatNumber(i + 1)}. {s}</span>}
+            {i < step ? <button type="button" onClick={() => goTo(i)} className="flex min-h-8 items-start underline-offset-4 hover:underline">{formatNumber(i + 1)}. {s}</button> : <span className="flex min-h-8 items-start">{formatNumber(i + 1)}. {s}</span>}
           </li>
         ))}
       </ol>

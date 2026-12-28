@@ -36,6 +36,7 @@ type Photo = { kind: 'item'; src: string; tone: number; flip?: boolean; close?: 
 ```
 
 ## ۴. وضعیت و ذخیره‌سازی
+- فیلترها با `useOptimistic` فوراً دیده می‌شوند و URL منبع حقیقت می‌ماند.
 - یک store کوچک با `useSyncExternalStore`، ذخیره در `localStorage` با کلید `koocheh:v1`: `saved`، `mine`، `chats`، `draft`.
 - رندر سرور همیشه وضعیت خالی را می‌بیند تا hydration ناسازگار نشود؛ صفحات وابسته به وضعیت تا آماده شدن، اسکلت نشان می‌دهند.
 - خواندن و نوشتن در `try/catch`. اگر حافظه پر باشد، کاربر توست خطا می‌بیند و انتشار انجام‌شده گزارش نمی‌شود.

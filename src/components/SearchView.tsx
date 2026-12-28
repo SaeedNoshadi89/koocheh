@@ -2,7 +2,7 @@
 
 import { SlidersHorizontal, X } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { useState } from 'react'
+import { startTransition, useOptimistic, useState } from 'react'
 import { categoryName, conditionName, hoodName } from '@/data/catalog'
 import { formatNumber } from '@/lib/format'
 import { emptyFilters, filterListings, parseFilters, searchHref, type Filters, type Sort } from '@/lib/search'
@@ -30,12 +30,16 @@ function activeChips(f: Filters): { label: string; without: Partial<Filters> }[]
 
 export function SearchView() {
   const router = useRouter()
-  const filters = parseFilters(new URLSearchParams(useSearchParams().toString()))
+  // Optimistic: controls react at once and quick clicks build on each other while the URL catches up.
+  const [filters, setFilters] = useOptimistic(parseFilters(new URLSearchParams(useSearchParams().toString())))
   const results = filterListings(useListings(), filters)
   const chips = activeChips(filters)
   const [sheet, setSheet] = useState(false)
 
-  const go = (f: Filters) => router.push(searchHref(f), { scroll: false })
+  const go = (f: Filters) => startTransition(() => {
+    setFilters(f)
+    router.push(searchHref(f), { scroll: false })
+  })
   const change = (p: Partial<Filters>) => go({ ...filters, ...p })
   const clear = () => go({ ...emptyFilters, sort: filters.sort })
   const heading = filters.cat ? categoryName(filters.cat) : 'همه آگهی‌ها'
@@ -93,7 +97,7 @@ export function SearchView() {
           <button type="button" className="btn btn-plain" onClick={clear}>حذف همه</button>
         </>}
       >
-        <FilterPanel filters={filters} onChange={change} />
+        {sheet && <FilterPanel filters={filters} onChange={change} />}
       </Modal>
     </div>
   )
