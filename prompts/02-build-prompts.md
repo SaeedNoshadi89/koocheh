@@ -122,3 +122,15 @@ Write a browser test with Playwright for every acceptance criterion. Test the pr
 Check that the pages don't scroll sideways at 360, 768 and 1440 pixels.
 Write the real results in specs/05-test-report.md. Include the bugs you found and how you fixed them.
 ```
+
+## T11: Use real photos
+
+```text
+Replace all the 3D product images with real photos.
+Only use photos with a free license (Unsplash, CC0 or CC BY).
+Write the source of every photo in public/photos/CREDITS.md.
+Keep the files inside the project. Don't load them from another website.
+The photo and the text of an ad must match. If there is no good photo for an ad, change the ad.
+Crop the photo to a square on the cards, but show the full photo on the ad page.
+Update the category images, the tests and the demo video too.
+```

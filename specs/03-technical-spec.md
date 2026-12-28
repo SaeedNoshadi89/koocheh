@@ -10,7 +10,7 @@ src/
   components/     اجزای مشترک و اجزای هر صفحه
   data/           دسته‌ها، محله‌ها، فروشنده‌ها و آگهی‌های نمونه
   lib/            منطق خالص: قالب‌بندی، فیلتر، اعتبارسنجی، store
-public/items/     تصاویر کالا
+public/photos/    عکس‌های کالا و منبع هر عکس
 ```
 
 ## ۳. مدل داده
@@ -32,7 +32,7 @@ interface Listing {
   createdAt: number               // ms
   sold?: boolean
 }
-type Photo = { kind: 'item'; src: string; tone: number; flip?: boolean; close?: boolean } | { kind: 'upload'; src: string }
+interface Photo { src: string }     // فایل محلی یا data URL عکس کاربر
 ```
 
 ## ۴. وضعیت و ذخیره‌سازی

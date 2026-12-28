@@ -35,3 +35,11 @@ i created empty repo. continue
 ```text
 make prompt as a human  writable with B2 english level. simple
 ```
+
+## 6. Use real photos
+```text
+chmage all images with rela images
+```
+```text
+update prompt as well with new chnages
+```
