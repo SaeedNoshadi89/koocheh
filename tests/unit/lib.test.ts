@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { categories, hoods, sellers } from '../../src/data/catalog.ts'
 import { seedListings } from '../../src/data/listings.ts'
@@ -14,9 +15,9 @@ test('normalize folds Arabic letters, half-space and digits (AC-2.6)', () => {
 })
 
 test('search ignores keyboard variants (AC-2.6)', () => {
-  const ids = find({ q: 'لپ تاپ' }).map((l) => l.id)
-  assert.deepEqual(ids, ['laptop-14'])
-  assert.deepEqual(find({ q: 'لپ‌تاپ 14' }).map((l) => l.id), ids)
+  const ids = find({ q: 'کوله پشتی' }).map((l) => l.id)
+  assert.deepEqual(ids, ['backpack-navy'])
+  assert.deepEqual(find({ q: 'كوله‌پشتي سورمه‌اي' }).map((l) => l.id), ids)
 })
 
 test('filters combine (AC-2.1)', () => {
@@ -79,4 +80,14 @@ test('sample data is complete and unique', () => {
   for (const c of categories) assert.ok(seedListings.some((l) => l.category === c.id), c.id)
   for (const h of hoods) assert.ok(seedListings.some((l) => l.hood === h.id), h.id)
   for (const l of seedListings) assert.ok(sellers.some((s) => s.id === l.sellerId))
+})
+
+test('every photo exists and has a credit', () => {
+  const credits = readFileSync('public/photos/CREDITS.md', 'utf8')
+  const used = [...seedListings.flatMap((l) => l.photos.map((p) => p.src)), ...categories.map((c) => `/photos/${c.image}.webp`)]
+  for (const src of used) {
+    assert.ok(existsSync(`public${src}`), src)
+    assert.ok(credits.includes(`\`${src.split('/').at(-1)}\``), `no credit for ${src}`)
+  }
+  assert.ok(seedListings.every((l) => l.photos.length > 0))
 })

@@ -3,7 +3,7 @@
 import { ImagePlus, Star, Trash2 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { categories, conditions, hoods, tones } from '@/data/catalog'
+import { categories, conditions, hoods } from '@/data/catalog'
 import { formatNumber, priceInWords } from '@/lib/format'
 import { toStoredPhoto } from '@/lib/images'
 import { getDraft, publish, saveDraft, useReady } from '@/lib/store'
@@ -32,7 +32,7 @@ function toListing(d: Draft, photos: string[], id: string): Listing {
     condition: d.condition || 'used',
     swap: d.swap,
     attrs: fields.flatMap((label) => (d.attrs[label]?.trim() ? [{ label, value: d.attrs[label].trim() }] : [])),
-    photos: photos.map((src) => ({ kind: 'upload', src })),
+    photos: photos.map((src) => ({ src })),
     sellerId: 'me',
     createdAt: Date.now(),
   }
@@ -137,12 +137,12 @@ function Form() {
         <fieldset data-invalid={!!errors.category}>
           <legend className="mb-4 text-lg font-bold">کالای شما در کدام دسته است؟</legend>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {categories.map((c, i) => (
+            {categories.map((c) => (
               <label key={c.id} className="relative grid cursor-pointer justify-items-center gap-2 rounded-photo border-2 border-transparent p-2 pb-3 text-center text-[15px] font-medium hover:border-line has-checked:border-plaque has-checked:bg-plaque-wash has-checked:text-plaque has-focus-visible:outline-3 has-focus-visible:outline-plaque">
                 <input type="radio" name="category" className="sr-only" checked={draft.category === c.id} onChange={() => edit({ category: c.id })} />
-                <span className="grid aspect-[4/3] w-full place-items-center rounded-control" style={{ backgroundColor: tones[i] }}>
+                <span className="block aspect-[4/3] w-full overflow-hidden rounded-control bg-wall">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/items/${c.image}.webp`} alt="" width={256} height={256} className="h-auto w-1/2" />
+                  <img src={`/photos/${c.image}.webp`} alt="" className="size-full object-cover" />
                 </span>
                 {c.name}
               </label>

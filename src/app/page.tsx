@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { HomeLatest } from '@/components/HomeLatest'
 import { SearchBox } from '@/components/SearchBox'
-import { categories, hoods, tones } from '@/data/catalog'
+import { categories, hoods } from '@/data/catalog'
 import { searchHref } from '@/lib/search'
 
 export default function Home() {
@@ -28,12 +28,12 @@ export default function Home() {
         <section className="mt-12 md:mt-16">
           <h2 className="sign-title mb-5">دنبال چه هستی؟</h2>
           <ul className="grid grid-cols-4 gap-x-3 gap-y-5 lg:grid-cols-8 lg:gap-x-5">
-            {categories.map((c, i) => (
+            {categories.map((c) => (
               <li key={c.id}>
                 <Link href={searchHref({ cat: c.id })} className="group grid justify-items-center gap-2 text-center text-[13px] leading-5 font-medium hover:text-plaque md:text-[15px]">
-                  <span className="grid aspect-square w-full place-items-center rounded-photo" style={{ backgroundColor: tones[i] }}>
+                  <span className="block aspect-square w-full overflow-hidden rounded-photo bg-wall">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`/items/${c.image}.webp`} alt="" width={256} height={256} loading="lazy" className="h-auto w-[72%]" />
+                    <img src={`/photos/${c.image}.webp`} alt="" loading="lazy" className="size-full object-cover" />
                   </span>
                   {c.name}
                 </Link>

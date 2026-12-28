@@ -31,4 +31,4 @@ npm run build && npm run test:e2e # معیارهای پذیرش
 ```
 
 ## منابع
-تصاویر کالا: Microsoft Fluent Emoji (مجوز MIT). فونت‌ها: Vazirmatn و Lalezar (مجوز OFL). آیکون‌ها: Lucide (مجوز ISC).
+عکس‌ها: مجموعه‌های آزاد، بیشتر از Unsplash؛ عکاس و مجوز هر کدام در [`public/photos/CREDITS.md`](public/photos/CREDITS.md). فونت‌ها: Vazirmatn و Lalezar (مجوز OFL). آیکون‌ها: Lucide (مجوز ISC).

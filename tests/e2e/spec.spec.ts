@@ -59,7 +59,7 @@ test.describe('US-1 home', () => {
   test('AC-1.2, 1.3, 1.4 categories, neighbourhoods and latest', async ({ page }) => {
     await page.goto('/')
     await expect(page.locator('main a[href^="/search?cat="]')).toHaveCount(8)
-    await expect(page.getByRole('article').first()).toContainText('دوچرخه شهری')
+    await expect(page.getByRole('article').first()).toContainText('دوچرخه کوهستان')
     await page.getByRole('link', { name: 'وسایل نقلیه' }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('وسایل نقلیه')
     await page.goto('/')
@@ -117,9 +117,9 @@ test.describe('US-2 search', () => {
   test('AC-2.2 sorting', async ({ page }) => {
     await page.goto('/search')
     await page.getByLabel('مرتب‌سازی').selectOption('cheap')
-    await expect(cards(page).first()).toContainText('قوری')
+    await expect(cards(page).first()).toContainText('جوراب')
     await page.getByLabel('مرتب‌سازی').selectOption('expensive')
-    await expect(cards(page).first()).toContainText('خانه ویلایی')
+    await expect(cards(page).first()).toContainText('کلبه چوبی')
   })
   test('AC-2.5 empty result offers a way out', async ({ page }) => {
     await page.goto('/search?q=زرافه')
@@ -128,8 +128,8 @@ test.describe('US-2 search', () => {
     await expect(cards(page).first()).toBeVisible()
   })
   test('AC-2.6 Arabic keyboard letters match', async ({ page }) => {
-    await page.goto(`/search?q=${encodeURIComponent('كيف')}`)
-    await expect(cards(page).filter({ hasText: 'کیف دستی' })).toHaveCount(1)
+    await page.goto(`/search?q=${encodeURIComponent('كوله پشتي')}`)
+    await expect(cards(page).filter({ hasText: 'کوله‌پشتی' })).toHaveCount(1)
   })
   test('AC-2.7 mobile sheet: open, filter, Esc returns focus', async ({ page }) => {
     await page.setViewportSize(phone)
@@ -153,7 +153,7 @@ test.describe('US-2 search', () => {
 
 test.describe('US-3 listing', () => {
   test('AC-3.1 gallery by thumbnail and keyboard', async ({ page }) => {
-    await page.goto('/listing/laptop-14')
+    await page.goto('/listing/apartment-85')
     const gallery = page.getByRole('region', { name: 'عکس‌های آگهی' })
     await gallery.getByRole('button', { name: 'نمایش عکس ۲' }).click()
     await expect(gallery.getByText('۲ از ۳')).toBeVisible()
@@ -164,9 +164,9 @@ test.describe('US-3 listing', () => {
     await expect(gallery.getByText('۲ از ۳')).toBeVisible()
   })
   test('AC-3.2, 3.3, 3.5, 3.6 information, phone reveal, tips, similar', async ({ page }) => {
-    await page.goto('/listing/laptop-14')
+    await page.goto('/listing/nightstand-blue')
     const main = page.getByRole('main')
-    for (const t of ['۵۸٬۰۰۰٬۰۰۰ تومان', 'در حد نو', 'امیر حسینی', '۵۱۲ گیگابایت SSD', 'قبل از قرار گذاشتن', 'این یک طرح تقریبی است']) {
+    for (const t of ['۹٬۶۰۰٬۰۰۰ تومان', 'در حد نو', 'امیر حسینی', 'فلز رنگ‌شده', 'قبل از قرار گذاشتن', 'این یک طرح تقریبی است']) {
       await expect(main.getByText(t).first()).toBeVisible()
     }
     expect(await page.content()).not.toContain('۰۹۱۲ ۰۰۰')
@@ -175,12 +175,12 @@ test.describe('US-3 listing', () => {
     await expect(main.getByRole('article')).toHaveCount(4)
   })
   test('AC-3.4 save and copy link give feedback', async ({ page }) => {
-    await page.goto('/listing/laptop-14')
-    await page.getByRole('button', { name: 'نشان کردن لپ‌تاپ' }).click()
+    await page.goto('/listing/nightstand-blue')
+    await page.getByRole('button', { name: 'نشان کردن پاتختی' }).click()
     await expect(page.getByText('نشان شد', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'کپی لینک آگهی' }).click()
     await expect(page.getByText('لینک آگهی کپی شد')).toBeVisible()
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/listing/laptop-14')
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('/listing/nightstand-blue')
   })
   test('AC-3.7 unknown listing', async ({ page }) => {
     await page.goto('/listing/nope')
@@ -303,7 +303,7 @@ test('US-7 mark sold, reactivate, delete with confirmation', async ({ page }) =>
   await expect(page.getByText('هنوز آگهی ندارید')).toBeVisible()
 })
 
-const routes = ['/', '/search', '/search?q=زرافه', '/listing/laptop-14', '/post', '/saved', '/chat', '/chat/laptop-14', '/my', '/nowhere']
+const routes = ['/', '/search', '/search?q=زرافه', '/listing/nightstand-blue', '/post', '/saved', '/chat', '/chat/nightstand-blue', '/my', '/nowhere']
 
 test('NF-3 no horizontal scroll from 360 to 1440', async ({ page }) => {
   for (const width of [360, 768, 1024, 1440]) {

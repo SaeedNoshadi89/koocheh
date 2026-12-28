@@ -21,9 +21,7 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
       }}
     >
       <div className="relative aspect-[4/3] overflow-hidden rounded-photo bg-wall max-md:aspect-square">
-        <div className="mx-auto h-full [&_img]:max-h-full [&_img]:object-contain">
-          <ItemPhoto photo={photos[index]} alt={many ? `${title}، عکس ${formatNumber(index + 1)}` : title} eager />
-        </div>
+        <ItemPhoto photo={photos[index]} alt={many ? `${title}، عکس ${formatNumber(index + 1)}` : title} eager fit="contain" />
         {many && <>
           <button type="button" onClick={() => move(-1)} aria-label="عکس قبلی" className="absolute start-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-control bg-white hover:text-plaque"><ChevronRight aria-hidden /></button>
           <button type="button" onClick={() => move(1)} aria-label="عکس بعدی" className="absolute end-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-control bg-white hover:text-plaque"><ChevronLeft aria-hidden /></button>

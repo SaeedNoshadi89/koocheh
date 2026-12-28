@@ -7,9 +7,8 @@ export type HoodId =
 
 export type Condition = 'new' | 'like-new' | 'used' | 'needs-repair'
 
-export type Photo =
-  | { kind: 'item'; src: string; tone: number; flip?: boolean; close?: boolean }
-  | { kind: 'upload'; src: string }
+/** A file in public/photos, or a data URL for a photo the user added. */
+export interface Photo { src: string }
 
 export interface Category {
   id: CategoryId

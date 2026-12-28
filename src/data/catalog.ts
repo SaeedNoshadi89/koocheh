@@ -1,13 +1,13 @@
 import type { Category, CategoryId, Condition, Hood, HoodId, Seller } from '../lib/types.ts'
 
 export const categories: Category[] = [
-  { id: 'digital', name: 'دیجیتال', image: 'laptop', fields: ['برند', 'مدل', 'گارانتی'] },
-  { id: 'home', name: 'خانه و آشپزخانه', image: 'couch', fields: ['جنس', 'ابعاد', 'رنگ'] },
-  { id: 'vehicle', name: 'وسایل نقلیه', image: 'car', fields: ['سال ساخت', 'کارکرد', 'رنگ'] },
-  { id: 'estate', name: 'املاک', image: 'house', fields: ['متراژ', 'سال ساخت', 'طبقه'] },
-  { id: 'fashion', name: 'پوشاک و زینتی', image: 'handbag', fields: ['سایز', 'جنس', 'رنگ'] },
-  { id: 'sport', name: 'ورزش و سفر', image: 'bicycle', fields: ['برند', 'سایز', 'رنگ'] },
-  { id: 'culture', name: 'کتاب، ساز و هنر', image: 'guitar', fields: ['سازنده یا ناشر', 'سال', 'تعداد'] },
+  { id: 'digital', name: 'دیجیتال', image: 'film-camera', fields: ['برند', 'مدل', 'گارانتی'] },
+  { id: 'home', name: 'خانه و آشپزخانه', image: 'sofa-leather', fields: ['جنس', 'ابعاد', 'رنگ'] },
+  { id: 'vehicle', name: 'وسایل نقلیه', image: 'car-beetle', fields: ['سال ساخت', 'کارکرد', 'رنگ'] },
+  { id: 'estate', name: 'املاک', image: 'cabin', fields: ['متراژ', 'سال ساخت', 'طبقه'] },
+  { id: 'fashion', name: 'پوشاک و زینتی', image: 'sunglasses', fields: ['سایز', 'جنس', 'رنگ'] },
+  { id: 'sport', name: 'ورزش و سفر', image: 'tent', fields: ['برند', 'سایز', 'رنگ'] },
+  { id: 'culture', name: 'کتاب، ساز و هنر', image: 'vinyl', fields: ['سازنده یا ناشر', 'سال', 'تعداد'] },
   { id: 'kids', name: 'کودک و سرگرمی', image: 'teddy', fields: ['گروه سنی', 'برند', 'تعداد'] },
 ]
 
@@ -43,11 +43,6 @@ export const sellers: Seller[] = [
   { id: 's6', name: 'بهرام نوری', since: '۱۳۹۹', phone: '09120000066' },
   { id: 's7', name: 'الهام رستمی', since: '۱۴۰۲', phone: '09120000077' },
   { id: 's8', name: 'کاوه جلالی', since: '۱۴۰۳', phone: '09120000088' },
-]
-
-/** Backdrops for the sample product images. */
-export const tones = [
-  '#CFE0F7', '#FBE3B4', '#CDE8DC', '#F6D3CB', '#DCD6F2', '#D5E6EA', '#F1DCE6', '#E2E6D0',
 ]
 
 export const categoryName = (id: CategoryId) => categories.find((c) => c.id === id)!.name
