@@ -140,6 +140,11 @@ test.describe('US-2 search', () => {
     await expect(sheet).toBeVisible()
     await sheet.getByText('ورزش و سفر').click()
     await expect(sheet.getByRole('button', { name: /^دیدن/ })).toHaveText('دیدن ۵ آگهی')
+    // On a short phone, using a filter far down the list must not push the sheet off its edge.
+    await page.setViewportSize({ width: 372, height: 640 })
+    await sheet.getByText('کارکرده').click()
+    const box = await sheet.locator('.sheet').boundingBox()
+    expect(Math.round(box!.y + box!.height)).toBe(640)
     await page.keyboard.press('Escape')
     await expect(sheet).toBeHidden()
     await expect(trigger).toBeFocused()

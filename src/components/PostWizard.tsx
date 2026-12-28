@@ -138,7 +138,7 @@ function Form() {
           <legend className="mb-4 text-lg font-bold">کالای شما در کدام دسته است؟</legend>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {categories.map((c, i) => (
-              <label key={c.id} className="grid cursor-pointer justify-items-center gap-2 rounded-photo border-2 border-transparent p-2 pb-3 text-center text-[15px] font-medium hover:border-line has-checked:border-plaque has-checked:bg-plaque-wash has-checked:text-plaque has-focus-visible:outline-3 has-focus-visible:outline-plaque">
+              <label key={c.id} className="relative grid cursor-pointer justify-items-center gap-2 rounded-photo border-2 border-transparent p-2 pb-3 text-center text-[15px] font-medium hover:border-line has-checked:border-plaque has-checked:bg-plaque-wash has-checked:text-plaque has-focus-visible:outline-3 has-focus-visible:outline-plaque">
                 <input type="radio" name="category" className="sr-only" checked={draft.category === c.id} onChange={() => edit({ category: c.id })} />
                 <span className="grid aspect-[4/3] w-full place-items-center rounded-control" style={{ backgroundColor: tones[i] }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -220,7 +220,7 @@ function Form() {
               <li>
                 <label
                   onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); void addPhotos(e.dataTransfer.files) }}
-                  className="grid aspect-square cursor-pointer place-content-center justify-items-center gap-2 rounded-photo border-2 border-dashed border-slate/50 text-center hover:border-plaque hover:text-plaque has-focus-visible:outline-3 has-focus-visible:outline-plaque"
+                  className="relative grid aspect-square cursor-pointer place-content-center justify-items-center gap-2 rounded-photo border-2 border-dashed border-slate/50 text-center hover:border-plaque hover:text-plaque has-focus-visible:outline-3 has-focus-visible:outline-plaque"
                 >
                   <ImagePlus size={28} aria-hidden />{busy ? 'در حال آماده‌سازی' : 'افزودن عکس'}
                   <input type="file" accept="image/*" multiple disabled={busy} className="sr-only" onChange={(e) => { void addPhotos(e.target.files); e.target.value = '' }} />
