@@ -1,10 +1,10 @@
-# پرامپت‌های پروژه
+# Project prompts
 
-روش کار، **اسپک‌محور** است: پرامپت کاربر ← اسپک ← پرامپت هر تسک ← کد ← آزمون با معیار پذیرش.
+This project is spec-driven. The order was: user prompt, spec, one prompt for each task, code, and then tests against the spec.
 
-| فایل | محتوا | نویسنده |
+| File | What is inside | Written by |
 |---|---|---|
-| `01-user-prompts.md` | پیام‌های ورودی، کلمه‌به‌کلمه | کاربر |
-| `02-build-prompts.md` | دستور کار هر تسک، نوشته‌شده از روی اسپک و پیش از کد | Claude |
+| `01-user-prompts.md` | The user's messages, word for word | The user |
+| `02-build-prompts.md` | One prompt for each task, based on the spec | Claude |
 
-ابزار: Claude (مدل Claude Opus 5.6). ترتیب کار در تاریخچه گیت دیده می‌شود: کامیت اسپک و پرامپت پیش از اولین کامیت کد است.
+Tool: Claude (Claude Opus 5.6). The git history shows the order: the spec and the first version of the prompts were committed before any code.
