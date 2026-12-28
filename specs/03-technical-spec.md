@@ -32,7 +32,7 @@ interface Listing {
   createdAt: number               // ms
   sold?: boolean
 }
-type Photo = { kind: 'item'; src: string; tone: number } | { kind: 'upload'; src: string }
+type Photo = { kind: 'item'; src: string; tone: number; flip?: boolean; close?: boolean } | { kind: 'upload'; src: string }
 ```
 
 ## ۴. وضعیت و ذخیره‌سازی
